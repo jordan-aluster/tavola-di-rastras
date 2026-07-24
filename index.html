@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tavola di Rastras — Cucina Italiana</title>
+  <meta name="description" content="Autentica cucina italiana en el Mercadito, Alto las Rastras, Talca. Paninis en pan focaccia, arma tu propio panini y pizzas artesanales. Pide tu pedido por WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+
+    /* ─── RESET ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rojo: #C41E1E;
+      --rojo-h: #E02424;
+      --terracota: #C1652F;
+      --mostaza: #D9A441;
+      --verde: #3D5230;
+      --verde-l: #4d6840;
+      --crema: #F5EFE1;
+      --crema-2: #ECE1C7;
+      --crema-m: #a8a298;
+      --texto: #2A211B;
+      --texto-m: #5F564B;
+      --negro: #1C140F;
+      --s1: #241B14;
+      --s2: #FFFFFF;
+      --s3: #F1E6CE;
+      --border: rgba(42,33,27,0.13);
+      --border-dark: rgba(242,237,224,0.12);
+      --nav-h: 70px;
+      --radius: 12px;
+      --r-sm: 8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--crema);
+      color: var(--texto);
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--crema); }
+    ::-webkit-scrollbar-thumb { background: var(--rojo); border-radius: 3px; }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; font-family: inherit; }
+    ul { list-style: none; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ─── TIPOGRAFIAS UTILES ─── */
+    .label-it {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--rojo);
+      letter-spacing: 0.12em;
+      display: inline-flex; align-items: center; gap: 7px;
+      margin-bottom: 10px;
+    }
+    .section-h {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    /* ─── KEYFRAMES ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.5); }
+    }
+    @keyframes pulse-line {
+      0%, 100% { opacity: 0.3; transform: scaleY(1); }
+      50%       { opacity: 1;   transform: scaleY(1.15); }
+    }
+    @keyframes microPop {
+      0%   { opacity: 0; transform: translate(-50%,-50%) scale(0.85); }
+      12%  { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+      85%  { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%,-50%) scale(0.95); }
+    }
+
+    /* ─── REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ─── NAV ─── */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      z-index: 900;
+      color: var(--crema);
+      transition: background 0.35s, box-shadow 0.35s, color 0.35s;
+    }
+    #nav.solid {
+      background: rgba(245,239,225,0.94);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 1px 0 var(--border);
+      color: var(--texto);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 24px;
+      height: 100%;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+
+    .logo-wrap {
+      width: 46px; height: 46px;
+      overflow: hidden; border-radius: 7px;
+      flex-shrink: 0;
+      border: 1px solid rgba(0,0,0,0.2);
+    }
+    .logo-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    .logo-text {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700; font-size: 1.05rem;
+      letter-spacing: 0.05em; line-height: 1.1;
+      color: var(--crema);
+    }
+    #nav.solid .logo-text { color: var(--texto); }
+    .logo-text small {
+      display: block;
+      font-size: 0.58rem; font-weight: 400;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--rojo); font-family: 'Inter', sans-serif;
+      margin-top: 3px;
+    }
+
+    .nav-links {
+      display: flex; gap: 26px;
+    }
+    .nav-links a {
+      font-size: 0.8rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--crema-m);
+      transition: color 0.2s;
+      position: relative; padding-bottom: 4px;
+      white-space: nowrap;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute;
+      bottom: 0; left: 0; right: 100%;
+      height: 1px; background: var(--rojo);
+      transition: right 0.3s;
+    }
+    .nav-links a:hover { color: var(--crema); }
+    #nav.solid .nav-links a { color: var(--texto-m); }
+    #nav.solid .nav-links a:hover { color: var(--texto); }
+    .nav-links a:hover::after { right: 0; }
+
+    .btn-carrito {
+      display: flex; align-items: center; gap: 8px;
+      background: none;
+      border: 1px solid rgba(242,237,224,0.32);
+      border-radius: 100px;
+      padding: 8px 18px;
+      color: var(--crema);
+      font-size: 0.8rem; font-weight: 500;
+      letter-spacing: 0.05em;
+      transition: border-color 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+    #nav.solid .btn-carrito { color: var(--texto); border-color: var(--border); }
+    .btn-carrito:hover { border-color: var(--rojo); color: var(--rojo); }
+
+    .cart-badge {
+      background: var(--rojo); color: #fff;
+      font-size: 0.65rem; font-weight: 700;
+      width: 18px; height: 18px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cart-badge.pop { animation: bounce 0.35s; }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative;
+      height: 100svh; min-height: 580px;
+      display: flex; align-items: center;
+      overflow: hidden;
+      color: var(--crema);
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+    }
+    .hero-photo {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center 38%;
+      transform: scale(1.06);
+      will-change: transform;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(28,20,15,0.55) 0%, rgba(28,20,15,0.32) 40%, rgba(28,20,15,0.85) 100%),
+        linear-gradient(to right, rgba(28,20,15,0.78) 0%, transparent 62%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding-top: var(--nav-h);
+      width: 100%;
+    }
+    .hero-eyebrow {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-size: 1rem;
+      color: var(--rojo); letter-spacing: 0.18em;
+      margin-bottom: 18px;
+      opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
+    }
+    .hero-title {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: clamp(4.5rem, 13vw, 10rem);
+      line-height: 0.88;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      color: var(--crema);
+      opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
+    }
+    .hero-title .di-rastras {
+      color: var(--rojo);
+      -webkit-text-stroke: 0px;
+    }
+    .hero-slogan {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+      color: var(--crema-m);
+      margin-top: 22px; margin-bottom: 44px;
+      opacity: 0; animation: fadeUp 0.8s 0.7s forwards;
+    }
+    .btn-cta {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: var(--rojo); color: #fff;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600; font-size: 1rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 15px 36px; border-radius: 4px;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      opacity: 0; animation: fadeUp 0.8s 0.9s forwards;
+    }
+    .btn-cta:hover {
+      background: var(--rojo-h);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(196,30,30,0.38);
+    }
+    .hero-scroll-indicator {
+      position: absolute; bottom: 36px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      opacity: 0; animation: fadeUp 0.8s 1.2s forwards;
+    }
+    .scroll-bar {
+      width: 1px; height: 52px;
+      background: linear-gradient(to bottom, var(--rojo), transparent);
+      transform-origin: top;
+      animation: pulse-line 2s ease-in-out infinite;
+    }
+    .scroll-txt {
+      font-size: 0.6rem; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--crema-m);
+      writing-mode: vertical-rl;
+    }
+
+    /* ─── SEPARADOR ─── */
+    .sep-check {
+      height: 7px;
+      background: repeating-conic-gradient(
+        var(--rojo) 0% 25%, var(--mostaza) 0% 50%
+      ) 0 0 / 14px 14px;
+      opacity: 0.45;
+    }
+
+    /* ─── NOSOTROS ─── */
+    #nosotros {
+      padding: 96px 0;
+      background: var(--crema-2);
+    }
+    .nosotros-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .nosotros-foto-wrap {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .nosotros-foto {
+      width: 100%; height: 480px;
+      object-fit: cover; border-radius: var(--radius);
+    }
+    .nosotros-badge {
+      position: absolute; bottom: 20px; right: 20px;
+      background: var(--rojo);
+      padding: 12px 18px; border-radius: var(--r-sm);
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-size: 0.88rem;
+      line-height: 1.5; text-align: center; color: #fff;
+    }
+    .nosotros-texto p {
+      font-size: 0.97rem; line-height: 1.85;
+      color: var(--texto-m);
+      margin-bottom: 20px;
+    }
+    .nosotros-texto p.nota-historia {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.88rem;
+      color: var(--rojo);
+    }
+
+    .info-list { display: flex; flex-direction: column; gap: 14px; }
+    .info-row {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 15px 18px;
+      background: var(--s2);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      transition: border-color 0.2s;
+    }
+    .info-row:hover { border-color: rgba(196,30,30,0.32); }
+    .info-icon {
+      width: 38px; height: 38px; flex-shrink: 0;
+      background: rgba(196,30,30,0.08);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--rojo);
+    }
+    .info-lbl {
+      font-size: 0.67rem; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--texto-m); margin-bottom: 4px;
+    }
+    .info-val {
+      font-size: 0.93rem; font-weight: 500; color: var(--texto);
+    }
+
+    /* ─── CONTADOR DE PEDIDOS ─── */
+    #contador {
+      position: relative;
+      padding: 88px 0;
+      text-align: center;
+      color: #fff;
+      background: linear-gradient(135deg, var(--rojo) 0%, var(--terracota) 100%);
+      overflow: hidden;
+    }
+    #contador::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.14), transparent 45%),
+                         radial-gradient(circle at 82% 78%, rgba(255,255,255,0.12), transparent 40%);
+      pointer-events: none;
+    }
+    .contador-box { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+    .contador-icon {
+      width: 58px; height: 58px; margin: 0 auto 16px;
+      color: rgba(255,255,255,0.92);
+    }
+    .contador-box .label-it { color: rgba(255,255,255,0.85); justify-content: center; }
+    .contador-num-row {
+      display: flex; align-items: baseline; justify-content: center;
+      gap: 14px; margin: 8px 0 22px;
+    }
+    .contador-num {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700; line-height: 1;
+      font-size: clamp(4rem, 11vw, 7.5rem);
+      text-shadow: 0 8px 34px rgba(28,20,15,0.28);
+    }
+    .contador-suffix {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-size: clamp(1.05rem, 2vw, 1.4rem);
+      color: rgba(255,255,255,0.88);
+    }
+    .contador-copy {
+      font-size: 0.96rem; line-height: 1.8;
+      color: rgba(255,255,255,0.9);
+    }
+
+    /* ─── CARTA ─── */
+    #carta {
+      padding: 96px 0;
+      background: var(--crema);
+    }
+    .carta-header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+    .carta-header .section-h { margin-top: 8px; }
+
+    .tabs-row {
+      display: flex; justify-content: center;
+      gap: 8px; flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .tab {
+      background: var(--s2);
+      color: var(--texto-m);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 9px 28px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.88rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: all 0.22s;
+    }
+    .tab:hover { color: var(--texto); border-color: rgba(196,30,30,0.3); }
+    .tab.on { background: var(--rojo); color: #fff; border-color: var(--rojo); }
+
+    .cat-desc {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--texto-m);
+      margin-bottom: 36px;
+      min-height: 1.4em;
+      transition: opacity 0.3s;
+    }
+
+    .productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--s2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex; flex-direction: column;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s, transform 0.3s, box-shadow 0.3s;
+      opacity: 0; transform: translateY(18px);
+    }
+    .card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 5px;
+      background: repeating-linear-gradient(90deg, var(--rojo) 0 9px, var(--crema-2) 9px 18px);
+    }
+    .card.in {
+      opacity: 1; transform: none;
+      transition: opacity 0.45s ease, transform 0.45s ease,
+                  border-color 0.25s, box-shadow 0.3s;
+    }
+    .card:hover {
+      border-color: rgba(196,30,30,0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px rgba(42,33,27,0.14);
+    }
+    .card-cat {
+      font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--rojo);
+    }
+    .card-nombre {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.22rem; font-weight: 700;
+      color: var(--texto); line-height: 1.2;
+    }
+    .card-desc {
+      font-size: 0.83rem; line-height: 1.65;
+      color: var(--texto-m); flex: 1;
+    }
+    .card-foot {
+      display: flex; align-items: center;
+      justify-content: space-between; gap: 12px;
+      margin-top: 4px;
+    }
+    .card-precio {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.45rem; font-weight: 700;
+      color: var(--texto);
+    }
+    .btn-add {
+      display: flex; align-items: center; gap: 7px;
+      background: var(--rojo); color: #fff;
+      padding: 9px 20px; border-radius: 6px;
+      font-size: 0.82rem; font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-add:hover { background: var(--rojo-h); transform: scale(1.04); }
+    .btn-add.ok { background: var(--verde-l); }
+
+    .variant-select {
+      background: var(--crema);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 9px 10px;
+      font-family: 'Inter', sans-serif; font-size: 0.82rem;
+      color: var(--texto);
+      width: 100%;
+    }
+
+    /* ─── FOTOS INTERACTIVAS DE PRODUCTO ─── */
+    .foto-producto {
+      position: relative;
+      width: 100%; aspect-ratio: 1 / 1;
+      border-radius: var(--r-sm);
+      overflow: hidden;
+      background: #000;
+    }
+    .foto-producto img { width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
+
+    .foto-giro { touch-action: none; }
+    .foto-giro img { object-fit: contain; cursor: grab; }
+    .foto-giro:active img { cursor: grabbing; }
+
+    .foto-pizarron img { object-fit: cover; }
+
+    .foto-hint {
+      position: absolute; bottom: 8px; right: 8px;
+      background: rgba(13,13,13,0.7);
+      color: var(--crema);
+      font-size: 0.62rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 5px 10px; border-radius: 100px;
+      display: flex; align-items: center; gap: 5px;
+      pointer-events: none;
+    }
+
+    .etiqueta-pizarron {
+      position: absolute;
+      font-family: 'Caveat', cursive;
+      font-weight: 600;
+      font-size: 1.15rem;
+      background: rgba(0,0,0,0.78);
+      color: #fff;
+      padding: 3px 12px;
+      border-radius: 6px;
+      opacity: 0;
+      transition: opacity 0.25s;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .foto-pizarron:hover .etiqueta-pizarron,
+    .foto-pizarron.activo .etiqueta-pizarron { opacity: 1; }
+
+    /* ─── ARMA TU PANINI ─── */
+    .arma-panini {
+      grid-column: 1 / -1;
+      background: var(--s2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 34px clamp(20px, 4vw, 40px);
+      position: relative;
+      overflow: hidden;
+    }
+    .arma-panini::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 6px;
+      background: repeating-linear-gradient(90deg, var(--rojo) 0 10px, var(--crema-2) 10px 20px);
+    }
+    .arma-base-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 18px; margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 1.05rem;
+    }
+    .arma-grupo { margin-bottom: 28px; }
+    .arma-grupo:last-of-type { margin-bottom: 0; }
+    .arma-label {
+      display: block;
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--rojo); margin-bottom: 13px;
+    }
+    .arma-chips { display: flex; flex-wrap: wrap; gap: 9px; }
+    .chip {
+      background: var(--crema);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 8px 15px;
+      font-size: 0.8rem; font-weight: 500;
+      color: var(--texto-m);
+      display: inline-flex; align-items: center; gap: 7px;
+      transition: all 0.18s;
+    }
+    .chip:hover { border-color: rgba(196,30,30,0.4); color: var(--texto); }
+    .chip.on { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+    .chip-precio { font-size: 0.72rem; color: var(--texto-m); }
+    .chip.on .chip-precio { color: rgba(255,255,255,0.85); }
+
+    .arma-resumen {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; flex-wrap: wrap;
+      margin-top: 32px; padding-top: 26px;
+      border-top: 1px solid var(--border);
+    }
+    .arma-total { display: flex; flex-direction: column; }
+    .arma-total-lbl { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--texto-m); }
+    .arma-total-val { font-family: 'Oswald', sans-serif; font-size: 1.7rem; font-weight: 700; }
+
+    /* ─── CART PANEL ─── */
+    .cart-overlay {
+      position: fixed; inset: 0;
+      background: rgba(20,14,10,0.55);
+      z-index: 1000;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+      backdrop-filter: blur(3px);
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+    .cart-panel {
+      position: fixed; top: 0; right: 0; bottom: 0;
+      width: 100%; max-width: 420px;
+      background: var(--crema-2);
+      color: var(--texto);
+      z-index: 1100;
+      display: flex; flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: -10px 0 50px rgba(20,14,10,0.25);
+    }
+    .cart-panel.open { transform: none; }
+
+    .cp-header {
+      padding: 22px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .cp-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.2rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .cp-close {
+      background: var(--s2);
+      border: 1px solid var(--border);
+      color: var(--texto);
+      width: 34px; height: 34px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .cp-close:hover { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+
+    .cp-items {
+      flex: 1; overflow-y: auto;
+      padding: 14px 18px;
+    }
+    .cp-empty {
+      height: 200px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 12px; color: var(--texto-m); text-align: center;
+    }
+    .cp-empty svg { opacity: 0.3; }
+    .cp-empty p { font-size: 0.88rem; line-height: 1.6; }
+
+    .cp-item {
+      display: flex; gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: flex-start;
+    }
+    .cp-item:last-child { border-bottom: none; }
+    .cp-item-info { flex: 1; }
+    .cp-item-name { font-size: 0.88rem; font-weight: 500; color: var(--texto); margin-bottom: 4px; line-height: 1.3; }
+    .cp-item-sub { font-family: 'Oswald', sans-serif; font-size: 0.9rem; color: var(--rojo); }
+    .qty-ctrl { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      background: var(--s2);
+      border: 1px solid var(--border);
+      color: var(--texto);
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; line-height: 1;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .qty-btn:hover { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+    .qty-n {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      min-width: 22px; text-align: center;
+    }
+
+    .cp-footer {
+      padding: 18px 20px;
+      border-top: 1px solid var(--border);
+    }
+    .total-row {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 18px;
+    }
+    .total-lbl { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--texto-m); }
+    .total-val { font-family: 'Oswald', sans-serif; font-size: 1.7rem; font-weight: 700; color: var(--texto); }
+
+    .cp-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .cp-input {
+      background: var(--s2);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      color: var(--texto);
+      padding: 11px 15px;
+      font-family: 'Inter', sans-serif; font-size: 0.88rem;
+      width: 100%; resize: none;
+      transition: border-color 0.2s;
+    }
+    .cp-input::placeholder { color: var(--texto-m); }
+    .cp-input:focus { outline: none; border-color: var(--rojo); }
+    .cp-input.err { border-color: var(--rojo); }
+
+    .retiro-pill {
+      display: flex; align-items: center; gap: 8px;
+      padding: 9px 14px;
+      background: rgba(61,82,48,0.12);
+      border: 1px solid rgba(61,82,48,0.3);
+      border-radius: var(--r-sm);
+      font-size: 0.82rem; color: var(--texto-m);
+      margin-bottom: 14px;
+    }
+    .retiro-pill svg { color: var(--verde-l); flex-shrink: 0; }
+
+    .btn-wa {
+      width: 100%;
+      background: #25D366; color: #fff;
+      padding: 15px;
+      border-radius: var(--r-sm);
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.05rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      margin-bottom: 12px;
+    }
+    .btn-wa:hover:not(:disabled) {
+      background: #1fb855;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(37,211,102,0.28);
+    }
+    .btn-wa:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .pago-nota {
+      text-align: center;
+      font-size: 0.73rem; color: var(--texto-m);
+      line-height: 1.6;
+    }
+
+    /* ─── MICRO-MENSAJE ─── */
+    .micro-msg {
+      position: fixed; top: 30%; left: 50%;
+      transform: translate(-50%,-50%);
+      background: rgba(20,14,10,0.92);
+      border: 1px solid rgba(196,30,30,0.4);
+      color: var(--crema);
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-size: 1.05rem;
+      padding: 16px 30px;
+      border-radius: 100px;
+      z-index: 1400;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .micro-msg.show { animation: microPop 1.7s ease forwards; }
+
+    /* ─── UBICACION ─── */
+    #ubicacion {
+      padding: 96px 0;
+      background: var(--crema-2);
+    }
+    .ubicacion-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .ubicacion-texto p {
+      font-size: 0.95rem; line-height: 1.85;
+      color: var(--texto-m);
+      margin-bottom: 26px;
+    }
+    .btn-llegar {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--rojo); color: #fff;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600; font-size: 0.85rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 13px 26px; border-radius: 4px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-llegar:hover { background: var(--rojo-h); transform: translateY(-2px); }
+    .map-wrap {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      filter: saturate(1.08) contrast(1.02);
+    }
+    .map-wrap iframe { width: 100%; height: 420px; border: 0; display: block; }
+
+    /* ─── FOOTER ─── */
+    #footer {
+      position: relative;
+      background: var(--negro);
+      color: var(--crema);
+      padding: 90px 0 36px;
+      overflow: hidden;
+    }
+    .footer-bg {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(to bottom, rgba(28,20,15,0.92), rgba(28,20,15,0.97)), url('assets/Tavola_mesas.jpeg');
+      background-size: cover; background-position: center 65%;
+      opacity: 0.55;
+    }
+    .footer-grid {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 56px;
+    }
+    .footer-logo-wrap {
+      width: 56px; height: 56px;
+      overflow: hidden; border-radius: 8px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border-dark);
+    }
+    .footer-logo-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .footer-brand-p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.93rem; line-height: 1.75;
+      color: var(--crema-m); max-width: 280px;
+    }
+    .footer-col-h {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--rojo); margin-bottom: 18px;
+    }
+    .footer-info-row {
+      display: flex; gap: 11px;
+      font-size: 0.88rem; color: var(--crema-m);
+      line-height: 1.6; margin-bottom: 14px;
+    }
+    .footer-info-row svg { color: var(--rojo); flex-shrink: 0; margin-top: 3px; }
+    .footer-divider { position: relative; z-index: 1; height: 1px; background: var(--border-dark); margin-bottom: 28px; }
+    .footer-bottom {
+      position: relative; z-index: 1;
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p { font-size: 0.78rem; color: var(--crema-m); }
+    .footer-fatto {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-size: 0.82rem; color: var(--rojo);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .nosotros-grid { grid-template-columns: 1fr; }
+      .nosotros-foto { height: 300px; }
+      .ubicacion-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero-title { font-size: clamp(3.8rem, 16vw, 6rem); }
+      .footer-grid { grid-template-columns: 1fr; }
+      .cart-panel { max-width: 100%; }
+      .productos { grid-template-columns: 1fr; }
+      .map-wrap iframe { height: 320px; }
+      .arma-resumen { flex-direction: column; align-items: stretch; }
+    }
+    @media (max-width: 420px) {
+      .tab { padding: 8px 18px; font-size: 0.8rem; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ─── -->
+  <nav id="nav">
+    <div class="nav-inner">
+      <a href="#hero" style="display:flex;align-items:center;gap:10px;">
+        <div class="logo-wrap">
+          <img src="assets/Tavola_negro.jpeg" alt="Tavola di Rastras">
+        </div>
+        <div class="logo-text">
+          TAVOLA DI RASTRAS
+          <small>Cucina Italiana</small>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#carta">La Carta</a></li>
+        <li><a href="#ubicacion">Ubicación</a></li>
+        <li><a href="#footer">Contacto</a></li>
+      </ul>
+
+      <button class="btn-carrito" onclick="openCart()">
+        <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        Il Carrello
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section id="hero">
+    <div class="hero-bg">
+      <img src="assets/Tavola_mesas.jpeg" alt="Interior Tavola di Rastras, Mercadito Alto las Rastras" class="hero-photo" id="heroPhoto">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content container">
+      <p class="hero-eyebrow">· Cucina Italiana ·</p>
+      <h1 class="hero-title">
+        TAVOLA<br>
+        <span class="di-rastras">DI RASTRAS</span>
+      </h1>
+      <p class="hero-slogan">Fatto con amore, sabor que se comparte</p>
+      <a href="#carta" class="btn-cta">
+        Ver la carta
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+    <div class="hero-scroll-indicator">
+      <div class="scroll-bar"></div>
+      <span class="scroll-txt">Scroll</span>
+    </div>
+  </section>
+
+  <div class="sep-check"></div>
+
+  <!-- ─── NOSOTROS ─── -->
+  <section id="nosotros">
+    <div class="container">
+      <div class="nosotros-grid">
+
+        <div class="nosotros-foto-wrap reveal">
+          <img src="assets/Tavola_mesas.jpeg" alt="Local Tavola di Rastras en el Mercadito, Alto las Rastras" class="nosotros-foto">
+          <div class="nosotros-badge">
+            Fatto con amore<br><small style="font-size:0.78rem;opacity:0.85">sabor que se comparte</small>
+          </div>
+        </div>
+
+        <div class="nosotros-texto reveal">
+          <span class="label-it">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12c0-5 4-9 9-9 3 0 5 2 5 2s-1 7-6 10c-3 1.8-6 1-8-1-1-1-1-2 0-2z"/><path d="M6 15c3-3 7-6 12-9"/></svg>
+            Chi siamo
+          </span>
+          <h2 class="section-h" style="margin-bottom:22px">NUESTRA<br>HISTORIA</h2>
+          <p>En el corazón del Mercadito de Alto las Rastras, en Talca, nació Tavola di Rastras casi por necesidad: un rincón de paso donde la cocina italiana se sirviera con la misma dedicación de una mesa familiar, sin perder el ritmo del día a día del mercado.</p>
+          <p>Esa idea tiene nombre y apellido — Esteban, su fundador, quien decidió traer el pan focaccia recién horneado y el sabor auténtico de Italia a cada persona que se detiene aquí.</p>
+          <p class="nota-historia">Esta es una historia que seguimos escribiendo. Con el tiempo iremos sumando los capítulos, las anécdotas y las recetas que le dan alma a cada plato — por ahora, te invitamos a probarla.</p>
+
+          <div class="info-list">
+            <div class="info-row">
+              <div class="info-icon">
+                <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+                </svg>
+              </div>
+              <div>
+                <div class="info-lbl">Horario</div>
+                <div class="info-val">Lunes a Domingo · 10:00 – 21:00 hrs</div>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="info-icon">
+                <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <div class="info-lbl">Ubicacion</div>
+                <div class="info-val">Mercadito, Alto las Rastras, Talca</div>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="info-icon">
+                <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="info-lbl">Modalidad</div>
+                <div class="info-val">Retiro en el local · Pago en fisico</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="sep-check"></div>
+
+  <!-- ─── CONTADOR DE PEDIDOS ─── -->
+  <section id="contador">
+    <div class="container">
+      <div class="contador-box reveal" id="contadorBox">
+        <svg class="contador-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="12" cy="8" r="5.2"/><path d="M8.3 12.6L6.7 21l5.3-3 5.3 3-1.6-8.4"/>
+        </svg>
+        <span class="label-it">· Numeri che contano ·</span>
+        <div class="contador-num-row">
+          <span class="contador-num" id="contadorPedidos">0</span>
+          <span class="contador-suffix">pedidos reales</span>
+        </div>
+        <p class="contador-copy">Cada número de este contador salió de nuestra cocina y llegó a esta misma página, por WhatsApp. Ni un dato inventado — cada pedido cuenta, literalmente, en la historia de Tavola di Rastras.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="sep-check"></div>
+
+  <!-- ─── CARTA ─── -->
+  <section id="carta">
+    <div class="container">
+      <div class="carta-header reveal">
+        <span class="label-it">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12c0-5 4-9 9-9 3 0 5 2 5 2s-1 7-6 10c-3 1.8-6 1-8-1-1-1-1-2 0-2z"/><path d="M6 15c3-3 7-6 12-9"/></svg>
+          La nostra carta
+        </span>
+        <h2 class="section-h">ELIGE TU PEDIDO</h2>
+      </div>
+
+      <div class="tabs-row reveal">
+        <button class="tab on" onclick="setTab(this,'Sándwiches')">Sándwiches</button>
+        <button class="tab"    onclick="setTab(this,'Pizzas')">Pizzas</button>
+        <button class="tab"    onclick="setTab(this,'ArmaPanini')">Arma tu Panini</button>
+      </div>
+
+      <p class="cat-desc" id="catDesc">Pan Focaccia artesanal con ingredientes italianos seleccionados</p>
+
+      <div class="productos" id="productos"></div>
+    </div>
+  </section>
+
+  <div class="sep-check"></div>
+
+  <!-- ─── UBICACION ─── -->
+  <section id="ubicacion">
+    <div class="container">
+      <div class="ubicacion-grid">
+
+        <div class="ubicacion-texto reveal">
+          <span class="label-it">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12c0-5 4-9 9-9 3 0 5 2 5 2s-1 7-6 10c-3 1.8-6 1-8-1-1-1-1-2 0-2z"/><path d="M6 15c3-3 7-6 12-9"/></svg>
+            Dove siamo
+          </span>
+          <h2 class="section-h" style="margin-bottom:22px">UBICACIÓN</h2>
+          <p>Encuéntranos en el Mercadito de Alto las Rastras, Talca. Retiro en el local — el pago se realiza en físico al momento de retirar tu pedido.</p>
+          <a class="btn-llegar" href="https://www.google.com/maps/dir/?api=1&destination=-35.4291722,-71.6046778" target="_blank" rel="noopener">
+            Cómo llegar
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="map-wrap reveal">
+          <iframe
+            src="https://www.google.com/maps?q=-35.4291722,-71.6046778&z=17&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Ubicación de Tavola di Rastras en el Mercadito, Alto las Rastras, Talca">
+          </iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer id="footer">
+    <div class="footer-bg"></div>
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand reveal">
+          <div class="footer-logo-wrap">
+            <img src="assets/Tavola_negro.jpeg" alt="Tavola di Rastras">
+          </div>
+          <p class="footer-brand-p">Autentica cucina italiana en el corazon del Mercadito, Alto las Rastras, Talca. Paninis en pan focaccia y pizzas artesanales hechas con amor.</p>
+        </div>
+
+        <div class="reveal">
+          <div class="footer-col-h">Horario</div>
+          <div class="footer-info-row">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <div>Lunes a Domingo<br>10:00 – 21:00 hrs</div>
+          </div>
+          <div class="footer-info-row">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div>Mercadito<br>Alto las Rastras, Talca</div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="footer-col-h">Contacto</div>
+          <div class="footer-info-row">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#25D366">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+            </svg>
+            <a href="https://wa.me/56986035203" target="_blank" style="color:#25D366">+56 9 8603 5203</a>
+          </div>
+          <div class="footer-info-row">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <div>Pago en fisico al momento del retiro</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Tavola di Rastras. Todos los derechos reservados.</p>
+        <span class="footer-fatto">Fatto con amore, sabor que se comparte</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── CART OVERLAY + PANEL ─── -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+  <aside class="cart-panel" id="cartPanel">
+    <div class="cp-header">
+      <h3 class="cp-title">Il Carrello</h3>
+      <button class="cp-close" onclick="closeCart()">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="cp-items" id="cpItems">
+      <!-- rendered by JS -->
+    </div>
+
+    <div class="cp-footer">
+      <div class="total-row">
+        <span class="total-lbl">Total</span>
+        <span class="total-val" id="cpTotal">$0</span>
+      </div>
+
+      <div class="cp-form">
+        <input  type="text"     class="cp-input" id="cpNombre"      placeholder="Tu nombre (requerido)">
+        <textarea               class="cp-input" id="cpComentarios" rows="2" placeholder="Comentarios o indicaciones especiales..."></textarea>
+      </div>
+
+      <div class="retiro-pill">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        </svg>
+        Retiro en local — Mercadito, Alto las Rastras, Talca
+      </div>
+
+      <button class="btn-wa" id="btnWA" onclick="enviarPedido()" disabled>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+        </svg>
+        Enviar pedido por WhatsApp
+      </button>
+
+      <p class="pago-nota">
+        Te abriremos WhatsApp con tu pedido listo. Solo presiona <strong>Enviar</strong>.<br>
+        El pago se realiza en el local al momento del retiro.
+      </p>
+    </div>
+  </aside>
+
+  <!-- ─── MICRO-MENSAJE AL AGREGAR ─── -->
+  <div class="micro-msg" id="microMsg"></div>
+
+  <!-- ─── SCRIPT ─── -->
+  <script>
+
+    /* ============================================================
+       ZONA EDITABLE — PRODUCTOS Y PRECIOS
+       Para cambiar un precio: solo modifica el número después de "precio:".
+       Para agregar un producto: copia un bloque { ... } completo y ajústalo.
+       No borres las comillas ni las comas.
+       ============================================================ */
+    const WA = '56986035203';
+    const LOCAL = 'Tavola di Rastras';
+
+    const MENU = [
+      /* SANDWICHES */
+      { id:'pan-capricciosa', cat:'Sándwiches', nombre:'Panini Capricciosa',
+        desc:'Pesto, burrata, jamón y tomate confitado en pan focaccia artesanal', precio:9990,
+        foto:'assets/panini-png.png', fotoTipo:'pizarron',
+        ingredientes: [
+          { nombre:'Pesto',            top:'44%', left:'58%' },
+          { nombre:'Burrata',          top:'52%', left:'10%' },
+          { nombre:'Jamón',            top:'60%', left:'62%' },
+          { nombre:'Tomate confitado', top:'70%', left:'12%' },
+        ]
+      },
+      { id:'san-mortadela',   cat:'Sándwiches', nombre:'Sándwich Mortadela',   desc:'Mortadela con pistacho, strachiatella, pesto pistacho, rúcula, queso maduro, focaccia', precio:8990 },
+      { id:'san-proscuitto',  cat:'Sándwiches', nombre:'Sándwich Proscuitto',  desc:'Proscuitto, strachiatella, queso de cabra ahumado, tomate confitado, rúcula, focaccia', precio:11990 },
+      { id:'san-jamon',       cat:'Sándwiches', nombre:'Sándwich Jamón',       desc:'Jamón ahumado, strachiatella, tomate fresco, rúcula, reducción de aceto, focaccia', precio:8990 },
+      { id:'san-coppa',       cat:'Sándwiches', nombre:'Sándwich Coppa',       desc:'Coppa, strachiatella, tomate confitado, queso maduro, rúcula, focaccia', precio:9990 },
+      { id:'san-lomokasler',  cat:'Sándwiches', nombre:'Sándwich Lomo Kasler', desc:'Lomo kasler, strachiatella, queso de cabra ahumado, tomate confitado, rúcula, focaccia', precio:8990 },
+      { id:'san-pastrami',    cat:'Sándwiches', nombre:'Sándwich Pastrami',    desc:'Pastrami angus, strachiatella, queso mozzarella, cebolla caramelizada, salsa tártara, focaccia', precio:12590 },
+      { id:'san-vegetariano', cat:'Sándwiches', nombre:'Sándwich Vegetariano', desc:'Strachiatella, queso mozzarella, morrón, rúcula, tomate confitado, berenjena, focaccia', precio:7990 },
+      { id:'san-salmon',      cat:'Sándwiches', nombre:'Sándwich Salmón',      desc:'Queso crema, salmón, tomate fresco, rúcula, reducción de aceto, focaccia', precio:10990 },
+      { id:'san-salamepep',   cat:'Sándwiches', nombre:'Sándwich Salame o Pepperoni', desc:'Salame o pepperoni, queso mozzarella',
+        variantes: [ { nombre:'Salame', precio:7990 }, { nombre:'Pepperoni', precio:7990 } ] },
+      { id:'san-porchetta',   cat:'Sándwiches', nombre:'Sándwich Porchetta',   desc:'Strachiatella, porchetta, rúcula, parmesano, tomate fresco, focaccia', precio:10990 },
+      /* PIZZAS — todas Mediana 26 cm. Variantes: Normal / Promo con 2 bebestibles a elección */
+      { id:'piz-margarita',   cat:'Pizzas', nombre:'Margarita',      desc:'Salsa pomodoro, queso mozzarella, aceite de oliva, albahaca',
+        foto:'assets/Pizza-png.png', fotoTipo:'giro',
+        variantes: [ { nombre:'Normal', precio:8990 }, { nombre:'Promo +2 bebidas', precio:10990 } ] },
+      { id:'piz-pepperoni',   cat:'Pizzas', nombre:'Pepperoni',      desc:'Salsa pomodoro, pepperoni, queso mozzarella, orégano, aceite de oliva',
+        variantes: [ { nombre:'Normal', precio:8990 }, { nombre:'Promo +2 bebidas', precio:10990 } ] },
+      { id:'piz-mortadela',   cat:'Pizzas', nombre:'Mortadela',      desc:'Queso mozzarella, mortadela, pesto pistacho, aceite de oliva, albahaca',
+        variantes: [ { nombre:'Normal', precio:11990 }, { nombre:'Promo +2 bebidas', precio:13690 } ] },
+      { id:'piz-vegetariana', cat:'Pizzas', nombre:'Vegetariana',    desc:'Queso mozzarella, salsa pomodoro, morrón, rúcula, parmesano, aceite de oliva, alcachofa',
+        variantes: [ { nombre:'Normal', precio:10990 }, { nombre:'Promo +2 bebidas', precio:12990 } ] },
+      { id:'piz-proscuitto',  cat:'Pizzas', nombre:'Proscuitto',     desc:'Queso mozzarella, salsa pomodoro, proscuitto, rúcula, aceite de oliva, parmesano',
+        variantes: [ { nombre:'Normal', precio:11990 }, { nombre:'Promo +2 bebidas', precio:13690 } ] },
+      { id:'piz-prastami',    cat:'Pizzas', nombre:'Prastami',       desc:'Queso mozzarella, salsa pomodoro, champiñón, pastrami angus, parmesano, cebolla, aceite de oliva',
+        variantes: [ { nombre:'Normal', precio:11990 }, { nombre:'Promo +2 bebidas', precio:13690 } ] },
+      { id:'piz-guanciale',   cat:'Pizzas', nombre:'Guanciale',      desc:'Queso mozzarella, salsa pomodoro, guanciale, pimienta, parmesano, aceite de oliva',
+        variantes: [ { nombre:'Normal', precio:10990 }, { nombre:'Promo +2 bebidas', precio:12990 } ] },
+      { id:'piz-salmon',      cat:'Pizzas', nombre:'Salmón Ahumado', desc:'Queso mozzarella, salsa pomodoro, salmón ahumado, salsa asiática, cebollín, queso crema, aceite de oliva',
+        variantes: [ { nombre:'Normal', precio:10990 }, { nombre:'Promo +2 bebidas', precio:12990 } ] },
+      { id:'piz-4quesospera', cat:'Pizzas', nombre:'4 Quesos Pera',  desc:'Queso mozzarella, queso azul, queso bocconcino, queso parmesano, pera, nueces, miel, aceite de oliva',
+        variantes: [ { nombre:'Normal', precio:10990 }, { nombre:'Promo +2 bebidas', precio:12990 } ] },
+    ];
+    const MONEDA = 'CLP';
+
+    /* Arma tu Panini — base + ingredientes a la carta */
+    const PANINI_BASE = { nombre:'Focaccia', precio:1990 };
+    const PANINI_INGREDIENTES = [
+      { nombre:'Strachiatella',        precio:800 },
+      { nombre:'Pesto',                precio:1200 },
+      { nombre:'Pesto Pistacho',       precio:1200 },
+      { nombre:'Mermelada de Ají',     precio:800 },
+      { nombre:'Tomate Confitado',     precio:800 },
+      { nombre:'Rúcula',               precio:800 },
+      { nombre:'Berenjenas',           precio:1200 },
+      { nombre:'Morrón',               precio:1800 },
+      { nombre:'Aceitunas',            precio:1000 },
+      { nombre:'Reducción de Aceto',   precio:800 },
+      { nombre:'Cebolla Caramelizada', precio:1000 },
+      { nombre:'Pasta de Alcachofa',   precio:1200 },
+      { nombre:'Tomate Fresco',        precio:800 },
+      { nombre:'Palta',                precio:1800 },
+    ];
+    const PANINI_PROTEINAS = [
+      { nombre:'Coppa',              precio:4450 },
+      { nombre:'Jamón Ahumado+',     precio:3500 },
+      { nombre:'Lomo Kasler',        precio:3500 },
+      { nombre:'Pastrami Angus',     precio:7000 },
+      { nombre:'Salame',             precio:3600 },
+      { nombre:'Pepperoni',          precio:3600 },
+      { nombre:'Mortadela Pistacho', precio:3000 },
+      { nombre:'Proscuitto',         precio:7000 },
+      { nombre:'Salmón Ahumado',     precio:4800 },
+      { nombre:'Porchetta',          precio:4900 },
+    ];
+    const PANINI_QUESOS = [
+      { nombre:'Queso Mozzarella',        precio:1700 },
+      { nombre:'Queso de Cabra Ahumado',  precio:1800 },
+      { nombre:'Queso Maduro',            precio:1200 },
+      { nombre:'Queso Azul',              precio:1400 },
+      { nombre:'Queso Crema',             precio:1200 },
+      { nombre:'Queso Bocconcino',        precio:2800 },
+    ];
+    /* ============================================================
+       FIN ZONA EDITABLE
+       ============================================================ */
+
+    const CAT_DESC = {
+      'Sándwiches': 'Pan Focaccia artesanal con ingredientes italianos seleccionados',
+      'Pizzas':     'Todas Mediana 26 cm — elige normal o promo con 2 bebestibles a tu elección',
+      'ArmaPanini': 'Elige tu focaccia y arma tu panini ideal, ingrediente por ingrediente',
+    };
+
+    const fmt = n => n.toLocaleString('es-CL', { style:'currency', currency:'CLP', maximumFractionDigits:0 });
+
+    /* ── FRASES TEMATICAS AL AGREGAR ── */
+    const FRASES_AGREGADO = [
+      '¡Ottima scelta!',
+      'Buon appetito en camino',
+      'Se suma a Il Carrello',
+      '¡Delizioso! Ya está en tu pedido',
+      'Un antipasto perfecto para empezar',
+      'La tavola se pone mejor',
+    ];
+    let microMsgTimer = null;
+    function mostrarMicroMensaje(textoForzado) {
+      const el = document.getElementById('microMsg');
+      const frase = textoForzado || FRASES_AGREGADO[Math.floor(Math.random() * FRASES_AGREGADO.length)];
+      el.textContent = frase;
+      el.classList.remove('show');
+      void el.offsetWidth; // reinicia la animacion
+      el.classList.add('show');
+      clearTimeout(microMsgTimer);
+      microMsgTimer = setTimeout(() => el.classList.remove('show'), 1700);
+    }
+
+    /* ── CONTADOR REAL DE PEDIDOS (countapi.mileshilliard.com) ──
+       Clave reforzada con sufijo aleatorio no adivinable para reducir
+       el riesgo de que alguien más la altere (el servicio es público
+       y gratuito, sin autenticación real). */
+    const COUNTER_KEY = 'tavola-di-rastras-pedidos-ee71087d444c';
+    const COUNTER_BASE = 'https://countapi.mileshilliard.com/api/v1';
+
+    async function incrementarContador() {
+      try { await fetch(`${COUNTER_BASE}/hit/${COUNTER_KEY}`); } catch (e) { /* si falla, no bloquea el pedido */ }
+    }
+
+    let pedidosReales = null;
+    async function cargarContador() {
+      try {
+        const r = await fetch(`${COUNTER_BASE}/get/${COUNTER_KEY}`);
+        const data = await r.json();
+        pedidosReales = typeof data.value === 'number' ? data.value : null;
+      } catch (e) {
+        pedidosReales = null;
+      }
+      if (pedidosReales === null) {
+        document.getElementById('contadorPedidos').textContent = '—';
+      }
+    }
+
+    function animarContador(el, hasta, duracion = 1200) {
+      const inicio = performance.now();
+      function paso(t) {
+        const p = Math.min((t - inicio) / duracion, 1);
+        el.textContent = Math.floor(p * hasta);
+        if (p < 1) requestAnimationFrame(paso);
+        else el.textContent = hasta;
+      }
+      requestAnimationFrame(paso);
+    }
+
+    const counterObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting && pedidosReales !== null) {
+          animarContador(document.getElementById('contadorPedidos'), pedidosReales);
+          counterObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.4 });
+
+    /* ── N° DE PEDIDO ÚNICO (para que la cocina no confunda pedidos) ──
+       Se genera en el navegador del cliente, al instante y sin depender
+       de ningún servicio externo, para que siempre esté disponible. */
+    function generarNumeroPedido() {
+      return String(Date.now()).slice(-5);
+    }
+
+    /* ── CARRITO ── */
+    let carrito = (() => { try { return JSON.parse(localStorage.getItem('tavola_cart') || '[]'); } catch { return []; } })();
+
+    function saveCart() { localStorage.setItem('tavola_cart', JSON.stringify(carrito)); }
+
+    function agregar(id, varianteIdx) {
+      const p = MENU.find(x => x.id === id);
+      const tieneVariante = p.variantes && varianteIdx !== null && varianteIdx !== undefined && varianteIdx !== '';
+      const idx = tieneVariante ? Number(varianteIdx) : null;
+      const precioUnit = tieneVariante ? p.variantes[idx].precio : p.precio;
+      const nombre = tieneVariante ? `${p.nombre} (${p.variantes[idx].nombre})` : p.nombre;
+      const claveLinea = tieneVariante ? `${id}-${idx}` : id;
+
+      const l = carrito.find(x => x.id === claveLinea);
+      if (l) l.qty++;
+      else carrito.push({ id: claveLinea, nombre, precio: precioUnit, qty: 1 });
+      saveCart();
+      renderCart();
+      mostrarMicroMensaje();
+
+      const btn = document.getElementById('btn-' + id);
+      if (btn) {
+        btn.classList.add('ok');
+        btn.innerHTML = svgCheck() + ' Agregado';
+        setTimeout(() => {
+          btn.classList.remove('ok');
+          btn.innerHTML = svgPlus() + ' Agregar';
+        }, 1400);
+      }
+      const badge = document.getElementById('cartBadge');
+      badge.classList.remove('pop');
+      requestAnimationFrame(() => badge.classList.add('pop'));
+    }
+
+    function cambiarQty(id, d) {
+      const l = carrito.find(x => x.id === id);
+      if (!l) return;
+      l.qty += d;
+      if (l.qty <= 0) carrito = carrito.filter(x => x.id !== id);
+      saveCart();
+      renderCart();
+    }
+
+    function total() { return carrito.reduce((s, l) => s + l.precio * l.qty, 0); }
+    function totalItems() { return carrito.reduce((s, l) => s + l.qty, 0); }
+
+    function renderCart() {
+      document.getElementById('cartBadge').textContent = totalItems();
+      document.getElementById('cpTotal').textContent = fmt(total());
+      document.getElementById('btnWA').disabled = carrito.length === 0;
+
+      const box = document.getElementById('cpItems');
+      if (carrito.length === 0) {
+        box.innerHTML = `<div class="cp-empty">
+          <svg width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <p>Il Carrello esta vacio.<br>Agrega algo de la carta.</p>
+        </div>`;
+        return;
+      }
+      box.innerHTML = carrito.map(l => `
+        <div class="cp-item">
+          <div class="cp-item-info">
+            <div class="cp-item-name">${l.nombre}</div>
+            <div class="cp-item-sub">${fmt(l.precio * l.qty)}</div>
+          </div>
+          <div class="qty-ctrl">
+            <button class="qty-btn" onclick="cambiarQty('${l.id}',-1)">−</button>
+            <span class="qty-n">${l.qty}</span>
+            <button class="qty-btn" onclick="cambiarQty('${l.id}',1)">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ── ABRIR / CERRAR PANEL ── */
+    function openCart() {
+      document.getElementById('cartPanel').classList.add('open');
+      document.getElementById('cartOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeCart() {
+      document.getElementById('cartPanel').classList.remove('open');
+      document.getElementById('cartOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* ── ENVIAR A WHATSAPP ── */
+    function enviarPedido() {
+      if (!carrito.length) return;
+      const nombre = document.getElementById('cpNombre').value.trim();
+      const input  = document.getElementById('cpNombre');
+      if (!nombre) {
+        input.classList.add('err'); input.focus();
+        setTimeout(() => input.classList.remove('err'), 2000);
+        return;
+      }
+      const comentarios = document.getElementById('cpComentarios').value.trim();
+      const numeroPedido = generarNumeroPedido();
+      let msg = `*Nuevo pedido — ${LOCAL}*\n`;
+      msg += `*N° de Pedido: ${numeroPedido}*\n\n`;
+      carrito.forEach(l => { msg += `• ${l.qty}x ${l.nombre} — ${fmt(l.precio * l.qty)}\n`; });
+      msg += `\n*Total: ${fmt(total())}*\n`;
+      msg += `\nNombre: ${nombre}\n`;
+      msg += `Modalidad: Retiro en local\n`;
+      if (comentarios) msg += `Comentarios: ${comentarios}\n`;
+      msg += `\n_El pago se realiza en el local al momento del retiro._`;
+      msg += `\n_Menciona el N° de Pedido ${numeroPedido} al retirar._`;
+
+      incrementarContador();
+
+      window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
+      mostrarMicroMensaje(`Pedido N° ${numeroPedido} enviado — ¡grazie!`);
+    }
+
+    /* ── TABS ── */
+    let catActiva = 'Sándwiches';
+    function setTab(btn, cat) {
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      catActiva = cat;
+      document.getElementById('catDesc').textContent = CAT_DESC[cat] || '';
+      if (cat === 'ArmaPanini') renderArmaPanini();
+      else renderProductos(cat);
+    }
+
+    /* ── FOTOS INTERACTIVAS: GIRO TIPO PLATO ── */
+    function habilitarGiro(elementoId) {
+      const el = document.getElementById(elementoId);
+      if (!el) return;
+      let dragging = false, startAngle = 0, currentRotation = 0, startRotation = 0;
+
+      function angulo(x, y, rect) {
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        return Math.atan2(y - cy, x - cx) * 180 / Math.PI;
+      }
+
+      const img = el.querySelector('img');
+      el.addEventListener('pointerdown', e => {
+        dragging = true;
+        const rect = el.getBoundingClientRect();
+        startAngle = angulo(e.clientX, e.clientY, rect);
+        startRotation = currentRotation;
+        el.setPointerCapture(e.pointerId);
+      });
+      el.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        const rect = el.getBoundingClientRect();
+        currentRotation = startRotation + (angulo(e.clientX, e.clientY, rect) - startAngle);
+        img.style.transform = `rotate(${currentRotation}deg)`;
+      });
+      ['pointerup', 'pointercancel'].forEach(ev => el.addEventListener(ev, () => dragging = false));
+    }
+
+    /* ── FOTOS INTERACTIVAS: INGREDIENTES ESTILO PIZARRON ── */
+    function renderEtiquetas(contenedorId, lista) {
+      const cont = document.getElementById(contenedorId);
+      if (!cont) return;
+      cont.innerHTML = lista.map(ing => {
+        const pos = Object.entries(ing).filter(([k]) => k !== 'nombre')
+          .map(([k, v]) => `${k}:${v}`).join(';');
+        return `<span class="etiqueta-pizarron" style="${pos}">${ing.nombre}</span>`;
+      }).join('');
+    }
+
+    /* ── RENDER PRODUCTOS (Sándwiches / Pizzas) ── */
+    function renderProductos(cat) {
+      const grid = document.getElementById('productos');
+      const items = MENU.filter(p => p.cat === cat);
+      grid.innerHTML = items.map(p => {
+        let fotoHtml = '';
+        if (p.foto && p.fotoTipo === 'giro') {
+          fotoHtml = `
+            <div class="foto-producto foto-giro" id="foto-${p.id}">
+              <img src="${p.foto}" alt="${p.nombre}" draggable="false">
+              <span class="foto-hint">↻ Arrastra para girar</span>
+            </div>`;
+        } else if (p.foto && p.fotoTipo === 'pizarron') {
+          fotoHtml = `
+            <div class="foto-producto foto-pizarron" id="foto-${p.id}">
+              <img src="${p.foto}" alt="${p.nombre}" draggable="false">
+              <div id="etiquetas-${p.id}"></div>
+              <span class="foto-hint">Toca para ver ingredientes</span>
+            </div>`;
+        }
+        const precioInicial = p.variantes ? p.variantes[0].precio : p.precio;
+        const selectHtml = p.variantes ? `
+            <select class="variant-select" id="var-${p.id}" onchange="actualizarPrecioVariante('${p.id}')">
+              ${p.variantes.map((v,i) => `<option value="${i}">${v.nombre} — ${fmt(v.precio)}</option>`).join('')}
+            </select>` : '';
+        return `
+        <div class="card">
+          ${fotoHtml}
+          <div>
+            <div class="card-cat">${p.cat}</div>
+            <div class="card-nombre">${p.nombre}</div>
+            ${p.desc ? `<div class="card-desc">${p.desc}</div>` : ''}
+          </div>
+          ${selectHtml}
+          <div class="card-foot">
+            <span class="card-precio" id="precio-${p.id}">${fmt(precioInicial)}</span>
+            <button class="btn-add" id="btn-${p.id}" onclick="agregar('${p.id}'${p.variantes ? `, document.getElementById('var-${p.id}').value` : ''})">
+              ${svgPlus()} Agregar
+            </button>
+          </div>
+        </div>
+      `;
+      }).join('');
+
+      // stagger animation
+      requestAnimationFrame(() => {
+        grid.querySelectorAll('.card').forEach((c, i) => {
+          setTimeout(() => c.classList.add('in'), i * 55);
+        });
+      });
+
+      // activar interacciones de foto para los productos de esta categoria
+      items.forEach(p => {
+        if (p.foto && p.fotoTipo === 'giro') {
+          habilitarGiro('foto-' + p.id);
+        } else if (p.foto && p.fotoTipo === 'pizarron') {
+          renderEtiquetas('etiquetas-' + p.id, p.ingredientes || []);
+          const el = document.getElementById('foto-' + p.id);
+          if (el) el.addEventListener('click', () => el.classList.toggle('activo'));
+        }
+      });
+    }
+
+    function actualizarPrecioVariante(id) {
+      const p = MENU.find(x => x.id === id);
+      const idx = document.getElementById('var-' + id).value;
+      document.getElementById('precio-' + id).textContent = fmt(p.variantes[idx].precio);
+    }
+
+    /* ── ARMA TU PANINI (builder) ── */
+    let armaSeleccion = { ingredientes: new Set(), proteina: -1, queso: -1 };
+
+    function calcularTotalArma() {
+      let t = PANINI_BASE.precio;
+      armaSeleccion.ingredientes.forEach(i => t += PANINI_INGREDIENTES[i].precio);
+      if (armaSeleccion.proteina >= 0) t += PANINI_PROTEINAS[armaSeleccion.proteina].precio;
+      if (armaSeleccion.queso >= 0) t += PANINI_QUESOS[armaSeleccion.queso].precio;
+      return t;
+    }
+
+    function renderArmaPanini() {
+      const grid = document.getElementById('productos');
+      const chipIng = PANINI_INGREDIENTES.map((ing,i) => `
+        <button type="button" class="chip ${armaSeleccion.ingredientes.has(i) ? 'on' : ''}" onclick="toggleArmaIngrediente(${i})">
+          ${ing.nombre} <span class="chip-precio">+${fmt(ing.precio)}</span>
+        </button>`).join('');
+      const chipProt = `<button type="button" class="chip ${armaSeleccion.proteina === -1 ? 'on' : ''}" onclick="setArmaProteina(-1)">Sin proteína</button>` +
+        PANINI_PROTEINAS.map((pr,i) => `
+        <button type="button" class="chip ${armaSeleccion.proteina === i ? 'on' : ''}" onclick="setArmaProteina(${i})">
+          ${pr.nombre} <span class="chip-precio">+${fmt(pr.precio)}</span>
+        </button>`).join('');
+      const chipQueso = `<button type="button" class="chip ${armaSeleccion.queso === -1 ? 'on' : ''}" onclick="setArmaQueso(-1)">Sin queso</button>` +
+        PANINI_QUESOS.map((q,i) => `
+        <button type="button" class="chip ${armaSeleccion.queso === i ? 'on' : ''}" onclick="setArmaQueso(${i})">
+          ${q.nombre} <span class="chip-precio">+${fmt(q.precio)}</span>
+        </button>`).join('');
+
+      grid.innerHTML = `
+        <div class="arma-panini reveal in">
+          <div class="arma-base-row">
+            <span>Base — ${PANINI_BASE.nombre} artesanal</span>
+            <span>${fmt(PANINI_BASE.precio)}</span>
+          </div>
+          <div class="arma-grupo">
+            <span class="arma-label">Ingredientes — elige los que quieras</span>
+            <div class="arma-chips">${chipIng}</div>
+          </div>
+          <div class="arma-grupo">
+            <span class="arma-label">Proteína — opcional</span>
+            <div class="arma-chips">${chipProt}</div>
+          </div>
+          <div class="arma-grupo">
+            <span class="arma-label">Queso — opcional</span>
+            <div class="arma-chips">${chipQueso}</div>
+          </div>
+          <div class="arma-resumen">
+            <div class="arma-total">
+              <span class="arma-total-lbl">Total</span>
+              <span class="arma-total-val" id="armaTotal">${fmt(calcularTotalArma())}</span>
+            </div>
+            <button class="btn-add" id="btnArmaAgregar" onclick="agregarArmaPanini()">
+              ${svgPlus()} Agregar a Il Carrello
+            </button>
+          </div>
+        </div>`;
+    }
+
+    function toggleArmaIngrediente(i) {
+      if (armaSeleccion.ingredientes.has(i)) armaSeleccion.ingredientes.delete(i);
+      else armaSeleccion.ingredientes.add(i);
+      renderArmaPanini();
+    }
+    function setArmaProteina(i) {
+      armaSeleccion.proteina = armaSeleccion.proteina === i ? -1 : i;
+      renderArmaPanini();
+    }
+    function setArmaQueso(i) {
+      armaSeleccion.queso = armaSeleccion.queso === i ? -1 : i;
+      renderArmaPanini();
+    }
+
+    function agregarArmaPanini() {
+      const partes = [PANINI_BASE.nombre];
+      armaSeleccion.ingredientes.forEach(i => partes.push(PANINI_INGREDIENTES[i].nombre));
+      if (armaSeleccion.proteina >= 0) partes.push(PANINI_PROTEINAS[armaSeleccion.proteina].nombre);
+      if (armaSeleccion.queso >= 0) partes.push(PANINI_QUESOS[armaSeleccion.queso].nombre);
+
+      const nombre = 'Panini a tu gusto: ' + partes.join(', ');
+      const precio = calcularTotalArma();
+      carrito.push({ id: 'custom-' + Date.now(), nombre, precio, qty: 1 });
+      saveCart();
+      renderCart();
+      mostrarMicroMensaje();
+
+      const badge = document.getElementById('cartBadge');
+      badge.classList.remove('pop');
+      requestAnimationFrame(() => badge.classList.add('pop'));
+
+      armaSeleccion = { ingredientes: new Set(), proteina: -1, queso: -1 };
+      renderArmaPanini();
+    }
+
+    /* ── SVG HELPERS ── */
+    function svgPlus() {
+      return `<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>`;
+    }
+    function svgCheck() {
+      return `<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>`;
+    }
+
+    /* ── NAV SCROLL ── */
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('solid', window.scrollY > 40);
+    }, { passive: true });
+
+    /* ── PARALLAX HERO ── */
+    const heroPhoto = document.getElementById('heroPhoto');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY < window.innerHeight) {
+        heroPhoto.style.transform = `scale(1.06) translateY(${window.scrollY * 0.28}px)`;
+      }
+    }, { passive: true });
+
+    /* ── REVEAL ON SCROLL ── */
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    /* ── INIT ── */
+    renderProductos('Sándwiches');
+    renderCart();
+    cargarContador().then(() => counterObs.observe(document.getElementById('contadorBox')));
+
+  </script>
+</body>
+</html>
